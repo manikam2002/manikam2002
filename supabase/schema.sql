@@ -75,20 +75,20 @@ create policy "Admin can insert links"
   on public.links
   for insert
   to authenticated
-  with check (auth.uid() = '00000000-0000-0000-0000-000000000000'::uuid);
+  with check ((select auth.uid()) = '00000000-0000-0000-0000-000000000000'::uuid);
 
 create policy "Admin can update links"
   on public.links
   for update
   to authenticated
-  using (auth.uid() = '00000000-0000-0000-0000-000000000000'::uuid)
-  with check (auth.uid() = '00000000-0000-0000-0000-000000000000'::uuid);
+  using ((select auth.uid()) = '00000000-0000-0000-0000-000000000000'::uuid)
+  with check ((select auth.uid()) = '00000000-0000-0000-0000-000000000000'::uuid);
 
 create policy "Admin can delete links"
   on public.links
   for delete
   to authenticated
-  using (auth.uid() = '00000000-0000-0000-0000-000000000000'::uuid);
+  using ((select auth.uid()) = '00000000-0000-0000-0000-000000000000'::uuid);
 
 -- Enable Supabase Realtime so open public tabs update automatically on any change.
 do $$
